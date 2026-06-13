@@ -1,0 +1,12 @@
+@font-face {
+    font-family: 'Elvira Font';
+    src: url('ElviraFont.eot');
+    src: local('Elvira Font'), local('ElviraFont'),
+        url('ElviraFont.eot?#iefix') format('embedded-opentype'),
+        url('ElviraFont.woff2') format('woff2'),
+        url('ElviraFont.woff') format('woff'),
+        url('ElviraFont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Villa Dolce — Confeitaria & Café</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <section id="screen-home" class="screen active">
+
+        <div class="home-logo-center">
+            <span class="logo-main">Villa Dolce</span>
+            <span class="logo-line"></span>
+            <span class="logo-sub">Confeitaria &amp; Café</span>
+        </div>
+
+        <div class="half half-left" onclick="showScreen('menu')">
+            <div class="half-bg"></div>
+            <div class="half-overlay"></div>
+            <div class="half-divider"></div>
+            <div class="half-content">
+                <span class="half-eyebrow">Nosso Menu</span>
+                <h2 class="half-title">Um refúgio para os momentos que importam</h2>
+                <p class="half-desc">Grãos especiais, brunch artesanal e um ambiente feito para desacelerar.</p>
+                <button class="btn-primary" onclick="event.stopPropagation(); showScreen('menu')">
+                    Conheça o Menu
+                </button>
+            </div>
+        </div>
+
+        <div class="half half-right" onclick="showScreen('encomendas')">
+            <div class="half-bg"></div>
+            <div class="half-overlay"></div>
+            <div class="half-content">
+                <span class="half-eyebrow">Encomendas</span>
+                <h2 class="half-title">Doces criados com intenção, entregues com cuidado</h2>
+                <p class="half-desc">Bolos personalizados, caixas presenteáveis e criações exclusivas para cada ocasião.</p>
+                <button class="btn-ghost" onclick="event.stopPropagation(); showScreen('encomendas')">
+                    Planeje sua Encomenda
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section id="screen-menu" class="screen">
+
+        <nav class="nav-back">
+            <button class="back-btn" onclick="showScreen('home')">
+                <span class="back-arrow">←</span> Voltar para o Início
+            </button>
+            <div class="nav-logo-container">
+    <img src="images/logo_villa.jpg" alt="Logo Villa Dolce" class="logo-img" />
+    <span class="nav-logo">Villa Dolce</span>
+</div>
+            <span class="nav-right">Espaço &amp; Menu</span>
+        </nav>
+
+        <header class="menu-hero">
+            <span class="eyebrow">Menu</span>
+            <h1>O Espaço &amp; Menu</h1>
+            <p class="subtitle">Ingredientes selecionados, receitas que respeitam o tempo e o sabor de cada detalhe.</p>
+            <span class="ornament">· · ·</span>
+        </header>
+
+        <nav class="menu-tabs" id="menu-tabs">
+            <button class="tab-btn active" data-cat="hot">Cafés e Quentes</button>
+            <button class="tab-btn" data-cat="cold">Frios e Frappés</button>
+            <button class="tab-btn" data-cat="breads">Pães e Croissants</button>
+            <button class="tab-btn" data-cat="eggs">Ovos e Tapiocas</button>
+            <button class="tab-btn" data-cat="sweets">Delícias da Villa</button>
+        </nav>
+
+        <div class="menu-body">
+
+            <div class="menu-category visible" id="cat-hot">
+                <div class="category-header">
+                    <span class="cat-num">01 —</span>
+                    <h2>Cafés e Bebidas Quentes</h2>
+                    <p>O tradicional café passado na hora, espressos intensos e combinações super cremosas.</p>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Coado do Dia <span class="item-tag">R$ 4,90</span></p>
+                            <p class="item-desc">O famoso "café preto", cuidadosamente passado todos os dias pelas manhãs.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Espresso <span class="item-tag">R$ 7,50</span></p>
+                            <p class="item-desc">80mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Espresso Curto <span class="item-tag">R$ 7,50</span></p>
+                            <p class="item-desc">Uma extração mais concentrada do espresso. 45mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Espresso Duplo <span class="item-tag">R$ 12,90</span></p>
+                            <p class="item-desc">160mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Ristretto <span class="item-tag">R$ 7,50</span></p>
+                            <p class="item-desc">30ml de espresso. A inicial extração do café, trazendo a maior intensidade.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Carioca <span class="item-tag">R$ 8,00</span></p>
+                            <p class="item-desc">Dose do espresso com uma parte of água extra. Menos intenso. 120mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Machiatto <span class="item-tag">R$ 9,00</span></p>
+                            <p class="item-desc">Espresso finalizado com a crema do leite. 90mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Caramelo Machiatto <span class="item-tag">R$ 10,50</span></p>
+                            <p class="item-desc">Caramelo, espresso, crema do leite, finalizado com a calda de caramelo. 90mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pingado <span class="item-tag">R$ 8,50</span></p>
+                            <p class="item-desc">Café coado do dia e leite quente. 180mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Latte <span class="item-tag">R$ 12,90</span></p>
+                            <p class="item-desc">Espresso com o dobro de leite cremoso vaporizado. 180mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Mocha <span class="item-tag">R$ 16,50</span></p>
+                            <p class="item-desc">Uma combinação de chocolate belga em gotas, espresso e leite vaporizado. 180mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Capuccino Tradicional <span class="item-tag">R$ 15,90</span></p>
+                            <p class="item-desc">Cappuccino da casa super cremoso finalizado com canela em pó. 180mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Capuccino da Vovó <span class="item-tag">R$ 17,50</span></p>
+                            <p class="item-desc">Cappuccino da casa com uma borda generosa de doce de leite cremoso, finalizado com calda de caramelo. 180mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Capuccino Nutella <span class="item-tag">R$ 18,90</span></p>
+                            <p class="item-desc">Cappuccino da casa com uma borda generosa de nutella original, finalizado com calda de chocolate. 180mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Cappuccino Zero <span class="item-tag">R$ 18,90</span></p>
+                            <p class="item-desc">Cappuccino da casa sem adição de açúcares, ideal para quem quer manter a dieta livre de açúcares. 180mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Chocolate Quente <span class="item-tag">R$ 16,50</span></p>
+                            <p class="item-desc">Deliciosa combinação do chocolate da casa e gotas de chocolate belga. Finalizado com cacau em pó. 180mL.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="cat-cold">
+                <div class="category-header">
+                    <span class="cat-num">02 —</span>
+                    <h2>Frios e Frappés</h2>
+                    <p>Opções super refrescantes e frappés indulgentes para qualquer hora do dia.</p>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Iced Coffee Latte <span class="item-tag">R$ 19,90</span></p>
+                            <p class="item-desc">Espresso, leite gelado e cubos de gelo. Finalizado com a crema de leite. 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Chocolate Gelado <span class="item-tag">R$ 20,90</span></p>
+                            <p class="item-desc">Chocolate sabor belga batido com leite e gelo, finalizado com chantilly e chips belga. 220mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Cappuccino Gelado <span class="item-tag">R$ 22,90</span></p>
+                            <p class="item-desc">Cappuccino da casa batido com leite e gelo, finalizado com chantilly e canela em pó. 220mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Espresso Tônica <span class="item-tag">R$ 19,90</span></p>
+                            <p class="item-desc">Espresso, água tônica, gelo, suco de limão e rodelas de limão. 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Orange Coffee <span class="item-tag">R$ 20,50</span></p>
+                            <p class="item-desc">Espresso, gelo e suco de laranja natural. Uma opção super refrescante para o calor. 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Soda Italiana (500ml) <span class="item-tag">R$ 16,50</span></p>
+                            <p class="item-desc">Sabores: Maçã verde, limão siciliano, morango, cranberry e melancia. 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Sucos Naturais <span class="item-tag">R$ 14,90</span></p>
+                            <p class="item-desc">Laranja, Limão ou Abacaxi com Hortelã. 350mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Suco Del Valle <span class="item-tag">R$ 6,50</span></p>
+                            <p class="item-desc">Lata 350mL. Sabores disponíveis sob consulta.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Suco Kapo <span class="item-tag">R$ 4,50</span></p>
+                            <p class="item-desc">200mL. Sabores diversos.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tônica <span class="item-tag">R$ 6,00</span></p>
+                            <p class="item-desc">Lata 350mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Água Mineral Sem Gás <span class="item-tag">R$ 4,00</span></p>
+                            <p class="item-desc">Garrafa de 500mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Água Mineral Com Gás <span class="item-tag">R$ 4,00</span></p>
+                            <p class="item-desc">Garrafa de 500mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Frappé Chocrocante <span class="item-tag">R$ 24,90</span></p>
+                            <p class="item-desc">Leite, base de baunilha, gelo e ovomaltine finalizado com chantilly e calda de chocolate (com ou sem café). 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Frappé Caramelo <span class="item-tag">R$ 23,90</span></p>
+                            <p class="item-desc">Leite, base de baunilha, caramelo salgado, gelo, finalizado com chantilly, calda de caramelo e castanhas (com ou sem café). 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Frappé Belga <span class="item-tag">R$ 25,90</span></p>
+                            <p class="item-desc">Leite, base de chocolate e avelã, gelo, chocolate belga triturado, finalizado com chantilly, calda de chocolate e chips belga (com ou sem café). 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Frappé Doce de Leite <span class="item-tag">R$ 23,90</span></p>
+                            <p class="item-desc">Leite, base de baunilha, gelo, doce de leite cremoso, finalizado com chantilly e calda de caramelo (com ou sem café). 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Frappé Cookies n'Cream <span class="item-tag">R$ 25,90</span></p>
+                            <p class="item-desc">Leite, base de baunilha, gelo, bolacha Oreo triturada, finalizado com chantilly calda de chocolate e bolacha Oreo (com ou sem café). 400mL.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Frappé Moranguinho <span class="item-tag">R$ 26,90</span></p>
+                            <p class="item-desc">Leite, base de baunilha, morango, gelo, finalizado com chantilly, calda de morango e confeitos coloridos. 400mL.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="cat-breads">
+                <div class="category-header">
+                    <span class="cat-num">03 —</span>
+                    <h2>Pães e Croissants</h2>
+                    <p>Nossos pães franceses na chapa, combinações paulistas e croissants de fermentação natural.</p>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão com Manteiga <span class="item-tag">R$ 6,90</span></p>
+                            <p class="item-desc">Pão francês fresquinho, servido com ou sem chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão com Requeijão <span class="item-tag">R$ 10,90</span></p>
+                            <p class="item-desc">Pão francês tostado na chapa com requeijão cremoso.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Misto Quente Francês <span class="item-tag">R$ 16,50</span></p>
+                            <p class="item-desc">Pão francês, presunto, mussarela, tomate e orégano na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão Covo <span class="item-tag">R$ 15,90</span></p>
+                            <p class="item-desc">Pão francês, 2 ovos mexidos ou fritos, mussarela e orégano.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Queijo Quente Francês <span class="item-tag">R$ 18,50</span></p>
+                            <p class="item-desc">Pão francês prensado com queijo mussarela, queijo prato e requeijão.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Italiano na Chapa <span class="item-tag">R$ 18,50</span></p>
+                            <p class="item-desc">Pão francês com cream cheese, salame e mussarela.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão Francês Fit <span class="item-tag">R$ 17,50</span></p>
+                            <p class="item-desc">Pão francês acompanhado de peito de peru e requeijão. Com ou sem chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Bruschetta da Villa <span class="item-tag">R$ 18,50</span></p>
+                            <p class="item-desc">Pão francês em torradas com mussarela, tomate cereja confitado, finalizado com manjericão fresco.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Paulista Tradicional <span class="item-tag">R$ 16,90</span></p>
+                            <p class="item-desc">Pão francês recheado com camadas de mortadela defumada fininha e mussarela. Com ou sem chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Paulista Turbo <span class="item-tag">R$ 22,90</span></p>
+                            <p class="item-desc">Pão francês, mortadela defumada fininha, tomate, ovos mexidos e mussarela na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão Francês com Nutella <span class="item-tag">R$ 18,90</span></p>
+                            <p class="item-desc">Pão francês com generosa camada de Nutella original. Com ou sem chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant com Manteiga <span class="item-tag">R$ 17,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural, servido com ou sem chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant com Requeijão <span class="item-tag">R$ 20,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural na chapa com requeijão cremoso.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Misto Quente <span class="item-tag">R$ 23,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural, presunto, mussarela, tomate e orégano.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Covo <span class="item-tag">R$ 23,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural, 2 ovos mexidos ou fritos, mussarela e orégano.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Queijo Quente <span class="item-tag">R$ 25,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural, queijo mussarela, queijo prato e requeijão.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Italiano <span class="item-tag">R$ 26,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural, salame, mussarela e cream cheese na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Fit <span class="item-tag">R$ 24,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural, peito de peru e requeijão. Com ou sem chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Paulista <span class="item-tag">R$ 23,90</span></p>
+                            <p class="item-desc">Croissant folhado, mortadela defumada fininha e mussarela em camadas. Com ou sem chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Paulista Turbo <span class="item-tag">R$ 28,90</span></p>
+                            <p class="item-desc">Croissant folhado, mortadela defumada fininha, tomate, ovos mexidos e mussarela na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Nutella <span class="item-tag">R$ 28,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural recheado com Nutella original.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Croissant Pistacchio <span class="item-tag">R$ 34,90</span></p>
+                            <p class="item-desc">Croissant folhado de fermentação natural com creme de pistache artesanal e pistache granulado.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Panini de Presunto e Queijo <span class="item-tag">R$ 11,90</span></p>
+                            <p class="item-desc">Pão de queijo grande recheado com presunto e queijo mussarela prensado na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Panini Margherita <span class="item-tag">R$ 11,90</span></p>
+                            <p class="item-desc">Pão de queijo grande recheado com queijo mussarela e rodelas de tomate na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Panini de Doce de Leite <span class="item-tag">R$ 12,90</span></p>
+                            <p class="item-desc">Pão de queijo grande recheado com doce de leite cremoso na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Panini de Nutella <span class="item-tag">R$ 12,90</span></p>
+                            <p class="item-desc">Pão de queijo grande recheado com creme de avelã Nutella original na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão de Queijo Pequeno <span class="item-tag">R$ 2,20</span></p>
+                            <p class="item-desc">Unidade tradicional de pão de queijo mineiro.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão de Queijo Grande <span class="item-tag">R$ 4,20</span></p>
+                            <p class="item-desc">Unidade de pão de queijo tamanho grande.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Palitos de Queijo Parmesão <span class="item-tag">R$ 2,50</span></p>
+                            <p class="item-desc">Biscoito crocante assado com crosta de parmesão.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Pão de Queijo Recheado <span class="item-tag">R$ 3,50</span></p>
+                            <p class="item-desc">Unidade de pão de queijo pequeno com sabores diversos de recheio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="cat-eggs">
+                <div class="category-header">
+                    <span class="cat-num">04 —</span>
+                    <h2>Ovos e Tapiocas</h2>
+                    <p>Omeletes generosos preparados com 3 ovos e tapiocas finas recheadas na hora.</p>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Mexidos com Bacon <span class="item-tag">R$ 24,90</span></p>
+                            <p class="item-desc">3 ovos mexidos acompanhados de fatias crocantes de bacon. Servidos com ou sem torradas.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Omelete 4 Queijos <span class="item-tag">R$ 34,90</span></p>
+                            <p class="item-desc">3 ovos recheados com cream cheese, queijo prato, queijo mussarela e requeijão cremoso.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Omelete Frango com Requeijão <span class="item-tag">R$ 36,90</span></p>
+                            <p class="item-desc">3 ovos generosamente recheados com frango desfiado temperado e requeijão.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Omelete Margherita <span class="item-tag">R$ 31,90</span></p>
+                            <p class="item-desc">3 ovos recheados com queijo mussarela derretido, tomate cereja e folhas de manjericão.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Omelete Napolitano <span class="item-tag">R$ 33,90</span></p>
+                            <p class="item-desc">3 ovos recheados com presunto, queijo mussarela, tomate cereja e um toque de requeijão.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tapioca Frango com Requeijão <span class="item-tag">R$ 29,90</span></p>
+                            <p class="item-desc">Goma de tapioca hidratada e recheada com frango desfiado e requeijão cremoso.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tapioca Presunto e Queijo <span class="item-tag">R$ 26,90</span></p>
+                            <p class="item-desc">Clássica combinação de presunto e queijo mussarela derretido.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tapioca Peito de Peru e Requeijão <span class="item-tag">R$ 28,90</span></p>
+                            <p class="item-desc">Opção leve recheada com peito de peru defumado e requeijão.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tapioca com Ovos Mexidos <span class="item-tag">R$ 26,90</span></p>
+                            <p class="item-desc">Tapioca crocante recheada com ovos mexidos cremosos na hora.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tapioca Doce de Leite com Coco <span class="item-tag">R$ 20,90</span></p>
+                            <p class="item-desc">Doce de leite artesanal cremoso salpicado com flocos de coco seco.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tapioca Nutella e Banana <span class="item-tag">R$ 26,90</span></p>
+                            <p class="item-desc">Combinação de creme de avelã Nutella original e rodelas de banana fresca.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Tapioca Nutella e Morango <span class="item-tag">R$ 29,90</span></p>
+                            <p class="item-desc">Massa doce recheada com Nutella original e fatias de morangos selecionados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="cat-sweets">
+                <div class="category-header">
+                    <span class="cat-num">05 —</span>
+                    <h2>Delícias da Villa</h2>
+                    <p>Bolos caseiros do dia e sobremesas finas montadas especialmente para você.</p>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Fatia de Bolo do Dia <span class="item-tag">R$ 6,90</span></p>
+                            <p class="item-desc">A tradicional e afetiva fatia de bolo caseiro, fresquinho a cada manhã.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Chocotone na Chapa <span class="item-tag">R$ 13,90</span></p>
+                            <p class="item-desc">Fatia de chocotone quentinho e levemente tostado direto na chapa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Brownie Supreme da Villa <span class="item-tag">R$ 24,90</span></p>
+                            <p class="item-desc">Nosso brownie artesanal quentinho acompanhado de uma bola de sorvete, finalizado com calda de chocolate e morangos. Acompanha ganache para despejar por cima.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <p class="item-name">Salada de Frutas (400ml) <span class="item-tag">R$ 23,90</span></p>
+                            <p class="item-desc">Mix saudável e refrescante de frutas picadas (melão, manga, uva verde sem semente, morango e banana).</p>
+                        </div>
+                    </div>
+                </div> </div> </div> <footer class="enc-footer">
+            
+            <div class="contact-info">
+                <div class="contact-col">
+                    <strong>Endereço</strong>
+                    <p>R. Otácilio da Silva Mesquita, 799<br>San Remo, Bady Bassitt - SP<br>15115-000</p>
+                </div>
+                <div class="contact-col">
+                    <strong>Horários</strong>
+                    <p>Ter a Sex: 08:00 – 18:00<br>Sábado: 08:00 – 14:00<br>Domingo: 08:00 – 12:00<br>Segunda-feira: Fechado</p>
+                </div>
+                <div class="contact-col">
+                    <strong>Contato</strong>
+                    <p>(17) 99210-1217<br>
+                    <a href="https://instagram.com/villadolcebady" target="_blank" class="instagram-link">@villadolcebady</a></p>
+                </div>
+            </div>
+
+            <div class="recruitment-section">
+                <strong>Junte-se à Nossa Equipe</strong>
+                <p class="recruitment-desc">Quer fazer parte da Villa Dolce? Preencha os campos abaixo para nos enviar seus dados por WhatsApp.</p>
+                <form class="recruitment-form" onsubmit="sendRecruitment(event)">
+                    <input type="text" id="rec-name-menu" placeholder="Seu Nome Completo" required />
+                    <select id="rec-role-menu" required>
+                        <option value="" disabled selected>Vaga Pretendida</option>
+                        <option value="Atendente / Caixa">Atendente / Caixa</option>
+                        <option value="Confeiteiro(a) / Auxiliar">Confeiteiro(a) / Auxiliar</option>
+                        <option value="Barista">Barista</option>
+                        <option value="Auxiliar de Cozinha">Auxiliar de Cozinha</option>
+                    </select>
+                    <textarea id="rec-exp-menu" placeholder="Conte resumidamente sobre suas experiências anteriores..." rows="3" required></textarea>
+                    <button type="submit" class="btn-submit-rec">Enviar Candidatura</button>
+                </form>
+            </div>
+
+            <p class="footer-note"><span class="footer-logo">Villa Dolce</span> · Confeitaria &amp; Café</p>
+        </footer>
+
+    </section>
+
+
+    <section id="screen-encomendas" class="screen">
+
+        <nav class="enc-nav">
+            <button class="back-btn" onclick="showScreen('home')" style="color:rgba(243,213,202,0.6)">
+                <span class="back-arrow">←</span> Voltar para o Início
+            </button>
+           <div class="nav-logo-container">
+    <img src="images/logo_villa.jpg" alt="Logo Villa Dolce" class="logo-img" />
+    <span class="nav-logo" style="color:var(--cor-detalhes)">Villa Dolce</span>
+</div>
+            <span class="nav-right" style="color:rgba(243,213,202,0.3)">Encomendas</span>
+        </nav>
+
+        <header class="enc-hero">
+            <span class="eyebrow">Criações Personalizadas</span>
+            <h1>Planeje sua Encomenda</h1>
+            <p class="subtitle">Cada criação começa com uma conversa. Conte-nos a ocasião e nós transformamos em uma peça única.</p>
+        </header>
+
+        
+
+        <div class="vitrine-section">
+            <span class="vitrine-label">Criações em Destaque</span>
+            <div class="vitrine-grid">
+
+                <div class="vitrine-card">
+                    <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=900&q=80&auto=format&fit=crop" alt="Bolo de Casamento" loading="lazy" />
+                    <div class="vitrine-card-overlay">
+                        <div class="vitrine-card-info">
+                            <span class="card-cat">Bolos Festivos</span>
+                            <span class="card-name">Bolo Naked com Flores</span>
+                        </div>
+                    </div>
+                    <span class="static-tag">Mais pedido</span>
+                </div>
+
+                <div class="vitrine-card">
+                    <img src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=600&q=80&auto=format&fit=crop" alt="Doces Finos" loading="lazy" />
+                    <div class="vitrine-card-overlay">
+                        <div class="vitrine-card-info">
+                            <span class="card-cat">Doces Finos</span>
+                            <span class="card-name">Caixinhas Presenteáveis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vitrine-card">
+                    <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600&q=80&auto=format&fit=crop" alt="Bolo Personalizado" loading="lazy" />
+                    <div class="vitrine-card-overlay">
+                        <div class="vitrine-card-info">
+                            <span class="card-cat">Bolo Personalizado</span>
+                            <span class="card-name">Confecção sob Encomenda</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vitrine-card">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80&auto=format&fit=crop" alt="Macarons" loading="lazy" />
+                    <div class="vitrine-card-overlay">
+                        <div class="vitrine-card-info">
+                            <span class="card-cat">Mesa de Doces</span>
+                            <span class="card-name">Macarons &amp; Petit Fours</span>
+                        </div>
+                    </div>
+                    <span class="static-tag">Novo</span>
+                </div>
+
+                <div class="vitrine-card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&auto=format&fit=crop" alt="Bolo Aniversário" loading="lazy" />
+                    <div class="vitrine-card-overlay">
+                        <div class="vitrine-card-info">
+                            <span class="card-cat">Aniversário</span>
+                            <span class="card-name">Bolo de Festa Infantil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vitrine-card">
+                    <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80&auto=format&fit=crop" alt="Chocolate" loading="lazy" />
+                    <div class="vitrine-card-overlay">
+                        <div class="vitrine-card-info">
+                            <span class="card-cat">Especial</span>
+                            <span class="card-name">Trufas &amp; Bombons Belgas</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+       </div> 
+
+        <footer class="enc-footer">
+            <p class="closing">
+                Cada encomenda é uma história.<br/>
+                <em>Deixe a gente contar a sua.</em>
+            </p>
+            <a href="https://wa.me/5517992101217?text=Olá!%20Gostaria%20de%20planejar%20uma%20encomenda." target="_blank" class="btn-whatsapp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Falar pelo WhatsApp
+            </a>
+
+            <div class="contact-info">
+                <div class="contact-col">
+                    <strong>Endereço</strong>
+                    <p>R. Otácilio da Silva Mesquita, 799<br>San Remo, Bady Bassitt - SP<br>15115-000</p>
+                </div>
+                <div class="contact-col">
+                    <strong>Horários</strong>
+                    <p>Ter a Sex: 08:00 – 18:00<br>Sábado: 08:00 – 14:00<br>Domingo: 08:00 – 12:00<br>Segunda-feira: Fechado</p>
+                </div>
+                <div class="contact-col">
+                    <strong>Contato</strong>
+                    <p>(17) 99210-1217<br>
+                    <a href="https://instagram.com/villadolcebady" target="_blank" class="instagram-link">@villadolcebady</a></p>
+                </div>
+            </div>
+
+            <div class="recruitment-section">
+                <strong>Junte-se à Nossa Equipe</strong>
+                <p class="recruitment-desc">Quer fazer parte da Villa Dolce? Preencha os campos abaixo para nos enviar seus dados por WhatsApp.</p>
+                <form class="recruitment-form" onsubmit="sendRecruitment(event)">
+                    <input type="text" id="rec-name-menu" placeholder="Seu Nome Completo" required />
+                    <select id="rec-role-menu" required>
+                        <option value="" disabled selected>Vaga Pretendida</option>
+                        <option value="Atendente / Caixa">Atendente / Caixa</option>
+                        <option value="Confeiteiro(a) / Auxiliar">Confeiteiro(a) / Auxiliar</option>
+                        <option value="Barista">Barista</option>
+                        <option value="Auxiliar de Cozinha">Auxiliar de Cozinha</option>
+                    </select>
+                    <textarea id="rec-exp-menu" placeholder="Conte resumidamente sobre suas experiências anteriores..." rows="3" required></textarea>
+                    <button type="submit" class="btn-submit-rec">Enviar Candidatura</button>
+                </form>
+            </div>
+
+            <p class="footer-note"><span class="footer-logo">Villa Dolce</span> · Confeitaria &amp; Café</p>
+        </footer>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
